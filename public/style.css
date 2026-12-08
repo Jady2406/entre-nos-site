@@ -1,0 +1,641 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --verde: #557761;
+    --verde-escuro: #365744;
+    --verde-claro: #e9f0e9;
+    --fundo: #f7f8f4;
+    --branco: #ffffff;
+    --texto: #4f5f55;
+    --rosa: #d9aeb5;
+    --borda: #e6ebe5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
+}
+
+/* Cabeçalho */
+header {
+    background: var(--branco);
+    border-bottom: 1px solid var(--borda);
+    padding: 24px 7%;
+    text-align: left;
+    position: relative;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--verde-escuro);
+    font-size: 36px;
+    letter-spacing: -1px;
+}
+
+header h1::after {
+    content: ".";
+    color: var(--rosa);
+}
+
+header p {
+    color: #829087;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* Conteúdo principal */
+main {
+    width: 90%;
+    max-width: 850px;
+    margin: 55px auto;
+}
+
+/* Cartões */
+.painel {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    padding: 45px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(47, 75, 54, 0.045);
+    text-align: center;
+}
+
+.painel h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--verde-escuro);
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.painel > p {
+    color: #77847b;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* Botões */
+.opcoes {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+button {
+    background: var(--verde);
+    color: white;
+    border: 1px solid var(--verde);
+    border-radius: 9px;
+    padding: 14px 24px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+button:hover {
+    background: var(--verde-escuro);
+    border-color: var(--verde-escuro);
+    transform: translateY(-2px);
+}
+
+.opcoes button:first-child {
+    background: var(--verde);
+}
+
+.opcoes button:last-child {
+    background: white;
+    color: var(--verde);
+}
+
+.opcoes button:last-child:hover {
+    background: var(--verde-claro);
+}
+
+.secundario {
+    background: #f3f5f1;
+    color: #68766c;
+    border-color: var(--borda);
+    margin-top: 20px;
+}
+
+.secundario:hover {
+    background: #e8eee7;
+    color: var(--verde-escuro);
+}
+
+.privacidade {
+    margin-top: 25px;
+    font-size: 12px !important;
+    color: #89968c !important;
+}
+
+/* Espera */
+#espera {
+    padding: 55px 35px;
+}
+
+#espera h2::before {
+    content: "✿ ";
+    color: var(--rosa);
+}
+
+/* Conversa */
+#conversa {
+    text-align: left;
+}
+
+#conversa h2 {
+    text-align: center;
+}
+
+#mensagens {
+    height: 320px;
+    overflow-y: auto;
+    background: #f8faf7;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.mensagem {
+    background: #e9f0e9;
+    padding: 13px 16px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    max-width: 80%;
+    overflow-wrap: anywhere;
+}
+
+.mensagem.propria {
+    background: #f4e9eb;
+    margin-left: auto;
+}
+
+.mensagem strong {
+    color: var(--verde-escuro);
+    font-size: 12px;
+}
+
+.mensagem p {
+    margin: 7px 0;
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+.mensagem small {
+    color: #89958b;
+    font-size: 11px;
+}
+
+/* Formulário */
+#formMensagem {
+    display: flex;
+    gap: 10px;
+}
+
+#campoMensagem {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #dce4dc;
+    border-radius: 9px;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+#campoMensagem:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(85, 119, 97, 0.1);
+}
+
+/* Avisos */
+#avisos {
+    display: none;
+    background: #edf3ed;
+    color: var(--verde-escuro);
+    border: 1px solid #dce8dc;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 20px 0;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* Ajuda */
+.ajuda {
+    background: var(--verde-claro);
+    border: 1px solid #dce7dc;
+    border-radius: 16px;
+    padding: 30px;
+    margin-top: 35px;
+    text-align: center;
+}
+
+.ajuda h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--verde-escuro);
+    margin-bottom: 12px;
+}
+
+.ajuda p {
+    color: #66766b;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.ajuda a {
+    display: inline-block;
+    color: var(--verde-escuro);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    border-bottom: 1px solid var(--verde);
+    padding-bottom: 3px;
+}
+
+.ajuda a:hover {
+    color: #8b6571;
+}
+
+/* Rodapé */
+footer {
+    background: white;
+    border-top: 1px solid var(--borda);
+    padding: 25px 15px;
+    text-align: center;
+    color: #89958b;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+footer p {
+    color: var(--verde-escuro);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.escondido {
+    display: none !important;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    header {
+        padding: 22px 6%;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    main {
+        margin: 30px auto;
+    }
+
+    .painel {
+        padding: 30px 20px;
+    }
+
+    .painel h2 {
+        font-size: 26px;
+    }
+
+    .opcoes {
+        flex-direction: column;
+    }
+
+    .opcoes button {
+        width: 100%;
+    }
+
+    #formMensagem {
+        flex-direction: column;
+    }
+
+    #formMensagem button {
+        width: 100%;
+    }
+}
+
+/* DECORAÇÃO BOTÂNICA DO ENTRE NÓS */
+
+body {
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Flores nos cantos superiores */
+body::before {
+    content: "❀  ❋  ✿";
+    position: absolute;
+    top: 125px;
+    left: -18px;
+    color: #c99da5;
+    font-size: 38px;
+    letter-spacing: 8px;
+    opacity: 0.35;
+    transform: rotate(-25deg);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Folhagens no canto inferior */
+body::after {
+    content: "🌿  ✿";
+    position: absolute;
+    right: -8px;
+    bottom: 90px;
+    font-size: 48px;
+    opacity: 0.30;
+    transform: rotate(20deg);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Pequeno detalhe floral no cartão inicial */
+#inicio {
+    position: relative;
+    overflow: hidden;
+}
+
+#inicio::before {
+    content: "✿";
+    position: absolute;
+    top: 18px;
+    right: 25px;
+    font-size: 38px;
+    color: #d7aab1;
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+#inicio::after {
+    content: "❀";
+    position: absolute;
+    bottom: 15px;
+    left: 22px;
+    font-size: 30px;
+    color: #9aaf99;
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+/* Detalhes florais na área de ajuda */
+.ajuda {
+    position: relative;
+    overflow: hidden;
+}
+
+.ajuda::after {
+    content: "✿";
+    position: absolute;
+    right: 20px;
+    bottom: 8px;
+    font-size: 35px;
+    color: #d4a3ac;
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+/* Decoração menor em celulares */
+@media (max-width: 600px) {
+    body::before {
+        font-size: 25px;
+        top: 100px;
+    }
+
+    body::after {
+        font-size: 30px;
+    }
+
+    #inicio::before {
+        font-size: 27px;
+    }
+}
+
+/* ===== DETALHES BOTÂNICOS EXTRAS ===== */
+
+/* Fundo com manchas suaves */
+body {
+    background:
+        radial-gradient(ellipse at 5% 20%, rgba(221, 235, 220, 0.55), transparent 28%),
+        radial-gradient(ellipse at 95% 55%, rgba(244, 222, 225, 0.45), transparent 25%),
+        #f7f8f4;
+}
+
+/* Detalhe decorativo no cabeçalho */
+header {
+    position: relative;
+    overflow: hidden;
+}
+
+header::after {
+    content: "❀  ✿  ❀";
+    position: absolute;
+    right: 8%;
+    top: 25px;
+    font-size: 25px;
+    letter-spacing: 8px;
+    color: #c99da5;
+    opacity: 0.55;
+}
+
+/* Pequena linha decorativa nos títulos */
+.painel h2 {
+    position: relative;
+}
+
+.painel h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 2px;
+    background: #d9aeb5;
+    margin: 12px auto 0;
+    border-radius: 10px;
+}
+
+/* Cartões com detalhes delicados */
+.painel {
+    border-top: 3px solid #dce8dc;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.painel:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(47, 75, 54, 0.08);
+}
+
+/* Flores nos cartões secundários */
+#espera::after {
+    content: "✿";
+    position: absolute;
+    right: 22px;
+    bottom: 15px;
+    font-size: 38px;
+    color: #d7aab1;
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+#conversa::after {
+    content: "❀";
+    position: absolute;
+    right: 22px;
+    top: 15px;
+    font-size: 28px;
+    color: #9aaf99;
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+/* Botões com acabamento elegante */
+button {
+    letter-spacing: 0.2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid #d9aeb5;
+    outline-offset: 3px;
+}
+
+/* Campo de mensagens */
+#mensagens {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(221, 235, 220, 0.4), transparent 25%),
+        #f8faf7;
+}
+
+/* Ajuda com detalhe floral */
+.ajuda {
+    background:
+        radial-gradient(circle at 100% 100%, rgba(217, 174, 181, 0.18), transparent 30%),
+        #e9f0e9;
+}
+
+.ajuda h3::after {
+    content: "  ❀";
+    color: #d3a1aa;
+    font-size: 19px;
+}
+
+/* Rodapé */
+footer {
+    position: relative;
+    border-top: 1px solid #e4e9e1;
+}
+
+footer::before {
+    content: "✿";
+    display: block;
+    color: #c99da5;
+    font-size: 22px;
+    margin-bottom: 8px;
+    opacity: 0.7;
+}
+
+/* Rolagem personalizada das mensagens */
+#mensagens::-webkit-scrollbar {
+    width: 7px;
+}
+
+#mensagens::-webkit-scrollbar-thumb {
+    background: #c8d8c8;
+    border-radius: 10px;
+}
+
+#mensagens::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Adaptação para celulares */
+@media (max-width: 600px) {
+    header::after {
+        right: 12px;
+        top: 15px;
+        font-size: 17px;
+    }
+
+    .painel:hover {
+        transform: none;
+    }
+}
+
+/* Coração floral decorativo */
+header {
+    position: relative;
+}
+
+header::before {
+    content: "♡";
+    position: absolute;
+    right: 17%;
+    top: 25px;
+    font-size: 85px;
+    color: #d69eaa;
+    opacity: 0.75;
+    font-family: Georgia, serif;
+    text-shadow: 0 3px 12px rgba(214, 158, 170, 0.2);
+    pointer-events: none;
+}
+
+/* Pequenas flores ao redor do coração */
+header {
+    background-image:
+        radial-gradient(circle, #d9aeb5 2px, transparent 3px),
+        radial-gradient(circle, #a5b99f 2px, transparent 3px);
+    background-size: 35px 35px, 45px 45px;
+    background-position: 82% 25px, 91% 65px;
+    background-repeat: no-repeat;
+}
+
+/* Detalhe de flores no painel inicial */
+#inicio {
+    position: relative;
+}
+
+#inicio::before {
+    content: "🌸";
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    font-size: 27px;
+    opacity: 0.8;
+}
+
+#inicio::after {
+    content: "♡";
+    position: absolute;
+    bottom: 12px;
+    left: 20px;
+    color: #d69eaa;
+    font-size: 28px;
+    opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+    header::before {
+        right: 8%;
+        top: 20px;
+        font-size: 48px;
+    }
+}

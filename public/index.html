@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entre Nós | Apoio Emocional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Entre Nós</h1>
+        <p>Você não precisa enfrentar tudo sozinho(a).</p>
+    </header>
+
+    <main>
+        <section id="inicio" class="painel">
+            <h2>Um espaço para conversar</h2>
+            <p>
+                Aqui você pode compartilhar o que está sentindo
+                ou oferecer apoio a outro estudante.
+            </p>
+
+            <div class="opcoes">
+                <button onclick="entrarComo('estudante')">
+                    Preciso conversar
+                </button>
+
+                <button onclick="entrarComo('ouvinte')">
+                    Quero ouvir alguém
+                </button>
+            </div>
+
+            <p class="privacidade">
+                Sua identidade não será solicitada.
+            </p>
+        </section>
+
+        <section id="espera" class="painel escondido">
+            <h2>Estamos procurando alguém para conversar...</h2>
+            <p>Assim que encontrarmos alguém, a conversa começará.</p>
+            <button class="secundario" onclick="encerrar()">
+                Cancelar
+            </button>
+        </section>
+
+        <section id="conversa" class="painel escondido">
+            <h2>Conversa anônima</h2>
+            <div id="mensagens"></div>
+
+            <form id="formMensagem">
+                <input
+                    type="text"
+                    id="campoMensagem"
+                    placeholder="Digite sua mensagem..."
+                    maxlength="1000"
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit">Enviar</button>
+            </form>
+
+            <button class="secundario" onclick="encerrar()">
+                Encerrar conversa
+            </button>
+        </section>
+
+        <div id="avisos" role="status" aria-live="polite"></div>
+
+        <section class="ajuda">
+            <h3>Você precisa de ajuda?</h3>
+            <p>
+                O CVV oferece apoio emocional gratuito pelo telefone
+                <strong>188</strong>, 24 horas por dia.
+            </p>
+            <a href="https://www.cvv.org.br/" target="_blank" rel="noopener noreferrer">
+                Acessar o site do CVV
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <p>Entre Nós — IFPI Campus Piripiri</p>
+        <small>Um espaço de acolhimento, respeito e escuta.</small>
+    </footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
